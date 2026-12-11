@@ -1,0 +1,56 @@
+/* Cash App Christmas theme */
+:root {
+  --background: #0a0a0a;
+  --surface: #171717;
+  --card: #1f2937;
+  --foreground: #ffffff;
+  --muted-foreground: #a1a1aa;
+  --border: #27272a;
+  --ink: #00d632;
+  --ink-foreground: #000000;
+  --primary-foreground: #ffffff;
+  --step-icon: rgba(0,214,50,0.15);
+  --radius-3xl: 22px;
+  --shadow-card: 0 24px 48px -24px rgba(0,0,0,0.6);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / .3);
+  --font-system: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-inter: Inter, var(--font-system);
+  --green: #00d632;
+  --red: #ef4444;
+  --gold: #fbbf24;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font-system);background:var(--background);color:var(--foreground)}
+/* Falling snow */
+.snow{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(255,255,255,.18) 1.5px,transparent 1.5px);background-size:40px 40px;animation:fall 9s linear infinite;z-index:0}
+@keyframes fall{to{background-position:0 500px}}
+
+/* Step 1 */
+.s1{min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 0%,rgba(239,68,68,.35),transparent 55%),var(--background);position:relative}
+.s1-main{position:relative;z-index:1}
+.s1-card{width:320px;max-width:100%;padding:28px 24px;border:1px solid var(--border);border-radius:24px;background:rgba(23,23,23,.9);text-align:center;box-shadow:var(--shadow-card)}
+.s1-icon{display:inline-flex;width:72px;height:72px;align-items:center;justify-content:center;border-radius:16px;background:var(--green);margin-bottom:16px}
+.s1-icon svg{display:none}
+.s1-card h1{margin:0 0 8px;font-size:32px;font-weight:800}
+.s1-lead{color:var(--muted-foreground);font-size:14px;line-height:1.45;margin:0 0 22px}
+.s1-btn{display:flex;align-items:center;justify-content:center;width:100%;height:52px;border-radius:999px;background:#fff;color:#111;font-size:16px;font-weight:800;text-decoration:none;box-shadow:0 0 30px rgba(255,255,255,.2)}
+.s1-foot{margin-top:14px;font-size:12px;color:var(--muted-foreground);font-weight:600}
+
+/* Step 2 */
+.s2{font-family:var(--font-inter);background:radial-gradient(ellipse at 50% 0%,rgba(239,68,68,.2),transparent 50%),var(--background)}
+.s2-main{display:flex;min-height:100svh;flex-direction:column;align-items:center;padding:20px 16px 40px;position:relative;z-index:1}
+.s2-hero{display:block;width:100%;max-width:340px;overflow:hidden;border-radius:20px;box-shadow:0 0 40px rgba(0,214,50,.2);border:1px solid rgba(0,214,50,.3)}
+.s2-hero img{width:100%;height:auto;display:block}
+.s2-main h1{margin-top:18px;max-width:380px;text-align:center;font-size:28px;line-height:1.1;font-weight:800}
+.s2-sub{margin-top:8px;text-align:center;font-size:15px;color:var(--muted-foreground);max-width:360px}
+.s2-label{margin-top:22px;display:flex;align-items:center;gap:8px}
+.s2-dot{width:6px;height:6px;border-radius:999px;background:var(--green)}
+.s2-label span:last-child{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.18em;color:var(--muted-foreground)}
+.s2-steps{margin-top:12px;display:flex;width:100%;max-width:420px;flex-direction:column;gap:10px}
+.s2-steps li{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--border);border-radius:16px;background:var(--card)}
+.s2-step-icon{display:flex;width:36px;height:36px;flex-shrink:0;align-items:center;justify-content:center;border-radius:10px;background:var(--step-icon);color:var(--green)}
+.s2-step-title{display:block;font-size:15px;font-weight:600}
+.s2-step-sub{display:block;font-size:12px;color:var(--muted-foreground)}
+.s2-num{display:flex;width:24px;height:24px;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:999px;font-size:12px;font-weight:700}
+.s2-btn{margin-top:18px;display:flex;width:100%;max-width:420px;align-items:center;justify-content:center;gap:8px;padding:16px 0;border-radius:999px;background:#fff;color:#111;font-size:16px;font-weight:800;text-decoration:none;box-shadow:0 0 30px rgba(255,255,255,.15)}
+.s2-legal{margin-top:14px;text-align:center;font-size:11px;color:var(--muted-foreground);max-width:380px}
