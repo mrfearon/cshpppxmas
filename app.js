@@ -50,32 +50,41 @@
       var ua = navigator.userAgent;
       var isAndroid = /Android/i.test(ua);
       var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-      var url = dest;
 
-      // Stronger pop-out attempts
+      // Android: Chrome intent (usually no extra prompt)
       if (isAndroid) {
-        url = 'intent://' + dest.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;end;';
-      } else if (isIOS) {
-        url = dest.replace(/^https?:/, 'x-safari-https:');
+        var intent = 'intent://' + dest.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;end;';
+        try {
+          window.location.href = intent;
+        } catch (err) {
+          window.location.href = dest;
+        }
+        return;
       }
 
+      // iOS: open normally in a new context first (avoids the x-safari-https prompt)
+      // Then fall back. Note: modern iOS often still shows a system prompt for security.
       try {
-        window.open(url, '_blank');
-        (window.top || window).location.href = url;
+        var win = window.open(dest, '_blank', 'noopener,noreferrer');
+        if (!win) {
+          window.location.href = dest;
+        }
       } catch (err) {
         window.location.href = dest;
       }
 
-      // Fallback if still on page
+      // Fallback if still visible
       setTimeout(function () {
-        if (!left && !document.hidden) window.location.href = dest;
-      }, 1200);
+        if (!left && !document.hidden) {
+          window.location.href = dest;
+        }
+      }, 1000);
     });
 
-    // Auto-popout attempt on load (some in-app browsers allow it)
+    // Light auto attempt (delayed so page can render)
     setTimeout(function () {
-      if (!left) cont.click();
-    }, 400);
+      if (!left && cont) cont.click();
+    }, 600);
   }
 
   // ===== step-2-offer =====
