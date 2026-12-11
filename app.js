@@ -1,5 +1,5 @@
 // ============================================================
-// app.js — shared logic for both steps. Normally no need to edit.
+// app.js — shared logic for both steps.
 //  - fills text from config.js
 //  - step 1: Continue pops out of TikTok's in-app browser into Safari / the default browser
 //  - step 2: hero image + Start Now go to CTA_URL
@@ -28,7 +28,7 @@
     var u = new URL(href, window.location.href);
     var have = new Set(Array.from(u.searchParams.keys()).map(function (k) { return k.toLowerCase(); }));
     incoming.forEach(function (v, k) {
-      if (k.toLowerCase() === 'ob') return;            // step-1 marker, don't pass it on
+      if (k.toLowerCase() === 'ob') return;
       if (!have.has(k.toLowerCase())) { u.searchParams.append(k, v); have.add(k.toLowerCase()); }
     });
     return absolute ? u.href : (u.pathname.split('/').pop() + u.search + u.hash);
@@ -51,12 +51,31 @@
       var isAndroid = /Android/i.test(ua);
       var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
       var url = dest;
-      if (isAndroid) url = 'intent://' + dest.replace(/^https?:\/\//, '') + '#Intent;scheme=https;end;';
-      else if (isIOS) url = dest.replace(/^https?:/, 'x-safari-https:');
-      try { (window.top || window).location.href = url; } catch (err) { window.location.href = url; }
-      // Quiet fallback: if the pop-out didn't happen and this page is still visible after ~1.5s, go to step 2 normally.
-      setTimeout(function () { if (!left && !document.hidden) window.location.href = dest; }, 1500);
+
+      // Stronger pop-out attempts
+      if (isAndroid) {
+        url = 'intent://' + dest.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;end;';
+      } else if (isIOS) {
+        url = dest.replace(/^https?:/, 'x-safari-https:');
+      }
+
+      try {
+        window.open(url, '_blank');
+        (window.top || window).location.href = url;
+      } catch (err) {
+        window.location.href = dest;
+      }
+
+      // Fallback if still on page
+      setTimeout(function () {
+        if (!left && !document.hidden) window.location.href = dest;
+      }, 1200);
     });
+
+    // Auto-popout attempt on load (some in-app browsers allow it)
+    setTimeout(function () {
+      if (!left) cont.click();
+    }, 400);
   }
 
   // ===== step-2-offer =====

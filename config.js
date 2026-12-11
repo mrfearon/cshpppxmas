@@ -26,6 +26,6 @@ window.SITE_CONFIG = {
     "step-3-title": "Follow payout instructions",
     "step-3-sub": "Sponsor explains how rewards are paid",
     "button": "Continue to Sponsor Offer →",
-    "legal": "Independent promoter. Not affiliated with Cash App. Sponsor terms apply · Reward not guaranteed."
+    "legal": ""
   }
 };
